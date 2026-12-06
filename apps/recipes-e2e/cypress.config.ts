@@ -4,10 +4,7 @@ module.exports = defineConfig({
   e2e: {
     ...nxE2EPreset(__filename, {
       cypressDir: 'src',
-      webServerCommands: {
-        default: 'pnpm exec nx run recipes-ui:serve',
-        production: 'pnpm exec nx run recipes-ui:serve-static',
-      },
+      webServerCommands: { default: 'pnpm exec nx run recipes-ui:serve' },
       ciWebServerCommand: 'pnpm exec nx run recipes-ui:serve-static',
       ciBaseUrl: 'http://localhost:4210',
     }),
