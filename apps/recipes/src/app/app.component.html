@@ -1,12 +1,12 @@
-<header class="w-full flex justify-between items-center">
-  <nav class="flex justify-between items-center">
+<header class="w-full flex justify-between items-center p-4">
+  <nav class="w-full flex justify-between items-center bg-grad">
     <div class="flex gap-4 items-center">
       @for (page of pages; track page) {
         <a [href]="page.href">{{ page.name }}</a>
       }
     </div>
 
-    <a mat-fab>
+    <a mat-mini-fab>
       <mat-icon></mat-icon>
     </a>
   </nav>
