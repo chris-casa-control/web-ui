@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { MatButton, MatFabButton } from '@angular/material/button';
+import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
 interface Page {
@@ -9,7 +9,7 @@ interface Page {
 }
 
 @Component({
-  imports: [RouterModule, MatButton, MatFabButton, MatIcon],
+  imports: [RouterModule, MatFabButton, MatIcon],
   selector: 'recipes-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
