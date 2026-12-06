@@ -71,6 +71,9 @@
         "development": {
           "buildTarget": "recipes-ui:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "lint": {
