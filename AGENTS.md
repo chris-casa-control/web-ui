@@ -21,3 +21,21 @@
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
 <!-- nx configuration end-->
+
+<!-- project configuration start -->
+
+# Information about the project ccc web ui
+
+This is a monorepo to manage the web uis for ccc (chris casa control).
+
+## Apps
+
+| Name    | Path         | Description                                                                                |
+| ------- | ------------ | ------------------------------------------------------------------------------------------ |
+| Recipes | apps/recipes | I want to show, manage and share my recipes. The web ui has the goal to simplify my needs. |
+
+## Coding conventions
+
+- Separate ui and business logic strictly. Components should only contain code necessary for the ui. The whole business logic has to be in services.
+
+<!-- project configuration end -->
