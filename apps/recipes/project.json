@@ -76,6 +76,16 @@
         "signal": true
       }
     },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "recipes-ui:build",
+        "port": 4210,
+        "staticFilePath": "dist/apps/recipes/browser",
+        "spa": true
+      }
+    },
     "lint": {
       "inputs": [
         "default",
@@ -92,17 +102,6 @@
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
       "buildTarget": "recipes-ui:build:production"
-    },
-    "test": {
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "coverage": true
-        }
-      }
     }
   }
 }
