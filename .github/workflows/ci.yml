@@ -1,38 +1,55 @@
 name: CI
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Only cancel superseded PR runs; every commit on main gets a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The Cypress binary is only needed in the Cypress workflow.
+  CYPRESS_INSTALL_BINARY: 0
+
 jobs:
-  main:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+
+      - name: Restore Nx cache
+        uses: actions/cache@v4
         with:
-          filter: tree:0
-          fetch-depth: 0
+          # Nx indexes its local cache in a database under .nx/workspace-data,
+          # so both folders are needed for cache hits.
+          path: |
+            .nx/cache
+            .nx/workspace-data
+          key: nx-ci-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nx-ci-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            nx-ci-${{ runner.os }}-
 
-      # This enables task distribution via Nx Cloud
-      # Run this command as early as possible, before dependencies are installed
-      # Learn more at https://nx.dev/docs/reference/nx-cloud-cli#npx-nxcloud-startcirun
-      - run: npx nx start-ci-run --distribute-on="3 linux-medium-js" --stop-agents-after="e2e"
+      - name: Format check
+        run: pnpm prettier:check
 
-      # Cache node_modules
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: 'npm'
+      - name: Lint
+        run: pnpm nx run-many -t lint
 
-      - run: npm ci
-      - run: npx playwright install --with-deps
+      - name: Dependency cruiser
+        run: pnpm depcruise
 
-      # Prepend any command with "nx record --" to record its logs to Nx Cloud
-      - run: npx nx record -- npx nx format:check --base="remotes/origin/main"
-      - run: npx nx run-many -t lint test build typecheck e2e
-      # Nx Cloud recommends fixes for failures to help you get CI green faster. Learn more: https://nx.dev/docs/features/ci-features/self-healing-ci
-      - run: npx nx fix-ci
-        if: always()
+      - name: Build
+        run: pnpm nx run-many -t build
+
+      - name: Unit tests
+        run: pnpm nx run-many -t test -c ci
