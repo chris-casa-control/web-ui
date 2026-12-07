@@ -1,0 +1,33 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to deploy
+        type: choice
+        options: [recipes-ui]
+      version:
+        description: Release tag to deploy (e.g. v1.2.3)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.app }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.app }}
+    steps:
+      # TODO: download the release asset and deploy it, e.g.
+      #   gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$APP-$VERSION.zip"
+      - name: Deploy (placeholder)
+        env:
+          APP: ${{ inputs.app }}
+          VERSION: ${{ inputs.version }}
+        run: echo "Deploy of $APP $VERSION is not implemented yet."

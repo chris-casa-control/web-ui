@@ -1,0 +1,118 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  CYPRESS_INSTALL_BINARY: 0
+
+jobs:
+  version:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Bump version, commit and tag
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          version=$(npm version "$BUMP" --no-git-tag-version)
+          version=${version#v}
+          tag="v$version"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json
+          git commit -m "chore(release): $tag"
+          git tag "$tag"
+          git push origin HEAD:main "$tag"
+
+          echo "Released $tag ($BUMP)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  projects:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+
+      - name: Find apps
+        id: apps
+        run: |
+          apps=$(pnpm --silent nx show projects --type app --exclude '*-e2e' --json)
+          echo "Apps: $apps"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: [version, projects]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        app: ${{ fromJSON(needs.projects.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.version.outputs.tag }}
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm nx run ${{ matrix.app }}:build
+
+      - name: Package
+        env:
+          APP: ${{ matrix.app }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          out=$(pnpm --silent nx show project "$APP" --json | jq -r '.targets.build.options.outputPath')
+          mkdir -p release
+          (cd "$out" && zip -r "$GITHUB_WORKSPACE/release/$APP-$TAG.zip" .)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.app }}
+          path: release/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: release
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" release/*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "$TAG" \
+            --generate-notes
