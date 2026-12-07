@@ -1,14 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
-
-interface Page {
-  readonly name: string;
-  readonly href: string;
-}
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Page } from './app.model';
 
 @Component({
-  imports: [RouterModule, MatIcon],
+  imports: [MatIcon, RouterOutlet, RouterLink],
   selector: 'recipes-root',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
