@@ -1,28 +1,27 @@
 import { Route } from '@angular/router';
-import { RecipeListComponent } from './pages/recipe-list/recipe-list.component';
-import { RecipeDetailsComponent } from './pages/recipe-details/recipe-details.component';
-import { RecipeNewComponent } from './pages/recipe-new/recipe-new.component';
-import { RecipeStepsComponent } from './pages/recipe-steps/recipe-steps.component';
 import { SuppliesComponent } from './pages/supplies/supplies.component';
 import { SettingsComponent } from './pages/settings/settings.component';
+import { AboutComponent } from './pages/about/about.component';
+import { RecipesComponent } from './pages/recipes/recipes.component';
+import { RecipesStepsComponent } from './pages/recipes/ui/steps/recipes-steps.component';
 
 export const appRoutes: Route[] = [
   {
+    path: 'about',
+    component: AboutComponent,
+    title: 'About CCC Recipes',
+  },
+  {
     path: 'recipes',
-    component: RecipeListComponent,
-    title: 'Recipes',
-  },
-  {
-    path: 'recipe-details',
-    component: RecipeDetailsComponent,
-  },
-  {
-    path: 'recipe-new',
-    component: RecipeNewComponent,
-  },
-  {
-    path: 'recipe-steps/:recipe-id',
-    component: RecipeStepsComponent,
+    component: RecipesComponent,
+    title: 'CCC Recipes',
+    children: [
+      {
+        path: ':recipe-id/steps/:step-index',
+        component: RecipesStepsComponent,
+        title: 'Cooking together :)',
+      },
+    ],
   },
   {
     path: 'supplies',
@@ -32,4 +31,5 @@ export const appRoutes: Route[] = [
     path: 'settings',
     component: SettingsComponent,
   },
+  { path: '', redirectTo: '/about', pathMatch: 'full' },
 ];
