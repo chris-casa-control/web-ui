@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Only cancel superseded PR runs; every commit on main gets a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The Cypress binary is only needed in the Cypress workflow.
@@ -28,11 +29,18 @@ jobs:
       - name: Restore Nx cache
         uses: actions/cache@v4
         with:
-          path: .nx/cache
+          # Nx indexes its local cache in a database under .nx/workspace-data,
+          # so both folders are needed for cache hits.
+          path: |
+            .nx/cache
+            .nx/workspace-data
           key: nx-ci-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: |
             nx-ci-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
             nx-ci-${{ runner.os }}-
+
+      - name: Format check
+        run: pnpm prettier:check
 
       - name: Lint
         run: pnpm nx run-many -t lint

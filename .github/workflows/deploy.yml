@@ -30,4 +30,7 @@ jobs:
         env:
           APP: ${{ inputs.app }}
           VERSION: ${{ inputs.version }}
-        run: echo "Deploy of $APP $VERSION is not implemented yet."
+        # Fails on purpose so a run never looks like a successful deploy.
+        run: |
+          echo "::error::Deploy of $APP $VERSION is not implemented yet."
+          exit 1
