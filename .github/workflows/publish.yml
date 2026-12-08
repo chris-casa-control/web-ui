@@ -58,6 +58,14 @@ jobs:
       - name: Unit tests
         run: pnpm nx run-many -t test -c ci
 
+      - name: Translation files up to date
+        run: tools/i18n/check-extracted.sh
+
+      # Only checked here, not on every push: a release must not ship
+      # untranslated texts, but work in progress on main may.
+      - name: Check translations
+        run: pnpm check-i18n-translations
+
   projects:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -90,8 +98,9 @@ jobs:
       - name: Build
         run: pnpm nx run ${{ matrix.app }}:build
 
-      # @angular/build:application writes the site to <outputPath>/browser,
-      # so the zip holds index.html at its root.
+      # @angular/build:application writes the site to <outputPath>/browser.
+      # A localized app has one folder per locale there (e.g. en/, de/, es/),
+      # each with its own index.html; otherwise index.html is at the root.
       - name: Package
         env:
           APP: ${{ matrix.app }}
@@ -99,8 +108,8 @@ jobs:
         run: |
           out=$(pnpm --silent nx show project "$APP" --json | jq -r '.targets.build.options.outputPath')
           site="$out/browser"
-          if [ ! -f "$site/index.html" ]; then
-            echo "::error::No index.html in $site"
+          if [ ! -f "$site/index.html" ] && ! compgen -G "$site/*/index.html" > /dev/null; then
+            echo "::error::No index.html in $site or its locale folders"
             exit 1
           fi
           mkdir -p release

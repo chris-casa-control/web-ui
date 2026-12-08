@@ -9,8 +9,8 @@ module.exports = defineConfig({
         production: 'pnpm exec nx run recipes-ui:serve-static',
       },
       ciWebServerCommand: 'pnpm exec nx run recipes-ui:serve-static',
-      ciBaseUrl: 'http://localhost:4210',
+      ciBaseUrl: 'http://localhost:4210/en/',
     }),
-    baseUrl: 'http://localhost:4210',
+    baseUrl: 'http://localhost:4210/en/',
   },
 });
