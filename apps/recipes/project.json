@@ -5,13 +5,18 @@
   "prefix": "recipes",
   "sourceRoot": "apps/recipes/src",
   "i18n": {
-    "sourceLocale": "en-US",
+    "sourceLocale": {
+      "code": "en-US",
+      "subPath": "en"
+    },
     "locales": {
       "de": {
-        "translation": "src/locale/messages.de.xlf"
+        "translation": "apps/recipes/src/locale/messages.de.xlf",
+        "subPath": "de"
       },
       "es": {
-        "translation": "src/locale/messages.es.xlf"
+        "translation": "apps/recipes/src/locale/messages.es.xlf",
+        "subPath": "es"
       }
     }
   },
@@ -32,7 +37,10 @@
             "input": "apps/recipes/public"
           }
         ],
-        "styles": ["apps/recipes/src/styles.css"]
+        "styles": ["apps/recipes/src/styles.css"],
+        "localize": true,
+        "i18nMissingTranslation": "warning",
+        "polyfills": ["@angular/localize/init"]
       },
       "configurations": {
         "production": {
@@ -54,6 +62,18 @@
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "serve-en": {
+          "localize": ["en-US"],
+          "baseHref": "/en/"
+        },
+        "serve-de": {
+          "localize": ["de"],
+          "baseHref": "/de/"
+        },
+        "serve-es": {
+          "localize": ["es"],
+          "baseHref": "/es/"
         }
       }
     },
@@ -66,10 +86,19 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "recipes-ui:build:production"
+          "buildTarget": "recipes-ui:build:production,serve-en"
         },
         "development": {
-          "buildTarget": "recipes-ui:build:development"
+          "buildTarget": "recipes-ui:build:development,serve-en"
+        },
+        "en": {
+          "buildTarget": "recipes-ui:build:development,serve-en"
+        },
+        "de": {
+          "buildTarget": "recipes-ui:build:development,serve-de"
+        },
+        "es": {
+          "buildTarget": "recipes-ui:build:development,serve-es"
         }
       },
       "readyWhen": {
@@ -100,8 +129,16 @@
       ]
     },
     "extract-i18n": {
-      "executor": "@angular/build:extract-i18n",
-      "buildTarget": "recipes-ui:build:production"
+      "executor": "ng-extract-i18n-merge:ng-extract-i18n-merge",
+      "options": {
+        "buildTarget": "recipes-ui:build",
+        "format": "xlf",
+        "outputPath": "apps/recipes/src/locale",
+        "sourceFile": "messages.xlf",
+        "targetFiles": ["messages.de.xlf", "messages.es.xlf"],
+        "sort": "stableAppendNew",
+        "newTranslationTargetsBlank": false
+      }
     }
   }
 }

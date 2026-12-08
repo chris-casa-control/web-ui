@@ -4,6 +4,9 @@
   "license": "MIT",
   "scripts": {
     "serve:recipes": "npx nx run recipes-ui:serve",
+    "serve:recipes:de": "npx nx run recipes-ui:serve:de",
+    "serve:recipes:es": "npx nx run recipes-ui:serve:es",
+    "i18n:recipes": "npx nx run recipes-ui:extract-i18n",
     "test:unit": "npx nx run-many test",
     "test:e2e": "npx nx run-many e2e",
     "depcruise": "depcruise apps libs --config --output-type err",
@@ -72,6 +75,7 @@
     "jest-preset-angular": "^17.0.0",
     "jest-util": "~30.3.0",
     "lint-staged": "^17.5.0",
+    "ng-extract-i18n-merge": "^3.5.0",
     "nx": "24.1.1",
     "prettier": "^3.8.1",
     "ts-jest": "^29.4.7",

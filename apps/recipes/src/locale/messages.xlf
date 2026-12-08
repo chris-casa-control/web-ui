@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="about.description" datatype="html">
+        <source> This is the Web UI for the ChrisCasaControl Recipes Server. It stores vegan recipes for myself, friends and family. Feel free to use any recipe, you find on here. </source>
+      </trans-unit>
+      <trans-unit id="about.heading" datatype="html">
+        <source>About CCC Recipes</source>
+      </trans-unit>
+      <trans-unit id="nav.about" datatype="html">
+        <source>About</source>
+      </trans-unit>
+      <trans-unit id="nav.recipes" datatype="html">
+        <source>Recipes</source>
+      </trans-unit>
+      <trans-unit id="nav.settings" datatype="html">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="nav.supplies" datatype="html">
+        <source>Supplies</source>
+      </trans-unit>
+      <trans-unit id="title.about" datatype="html">
+        <source>About CCC Recipes</source>
+      </trans-unit>
+      <trans-unit id="title.cooking" datatype="html">
+        <source>Cooking together :)</source>
+      </trans-unit>
+      <trans-unit id="title.recipes" datatype="html">
+        <source>CCC Recipes</source>
+      </trans-unit>
+      <trans-unit id="title.settings" datatype="html">
+        <source>CCC Settings</source>
+      </trans-unit>
+      <trans-unit id="title.supplies" datatype="html">
+        <source>CCC Supplies</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

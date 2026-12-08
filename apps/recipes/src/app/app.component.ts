@@ -14,8 +14,8 @@ import { Page } from './app.model';
 })
 export class AppComponent {
   protected readonly pages: Page[] = [
-    { name: 'About', href: 'about' },
-    { name: 'Recipes', href: 'recipes' },
-    { name: 'Supplies', href: 'supplies' },
+    { name: $localize`:@@nav.about:About`, href: 'about' },
+    { name: $localize`:@@nav.recipes:Recipes`, href: 'recipes' },
+    { name: $localize`:@@nav.supplies:Supplies`, href: 'supplies' },
   ];
 }
