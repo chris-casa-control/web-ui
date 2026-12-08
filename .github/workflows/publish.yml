@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: ./.github/actions/setup
+      - uses: .github/actions/setup
 
       - name: Lint
         run: pnpm nx run-many -t lint
@@ -74,7 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: ./.github/actions/setup
+      - uses: .github/actions/setup
 
       - name: Find apps
         id: apps
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: ./.github/actions/setup
+      - uses: .github/actions/setup
 
       - name: Build
         run: pnpm nx run ${{ matrix.app }}:build
