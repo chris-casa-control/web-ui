@@ -1,35 +1,56 @@
 import { Route } from '@angular/router';
-import { RecipeListComponent } from './pages/recipe-list/recipe-list.component';
-import { RecipeDetailsComponent } from './pages/recipe-details/recipe-details.component';
-import { RecipeNewComponent } from './pages/recipe-new/recipe-new.component';
-import { RecipeStepsComponent } from './pages/recipe-steps/recipe-steps.component';
-import { SuppliesComponent } from './pages/supplies/supplies.component';
-import { SettingsComponent } from './pages/settings/settings.component';
 
 export const appRoutes: Route[] = [
+  { path: '', pathMatch: 'full', redirectTo: 'recipes' },
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./pages/about/about.component').then((m) => m.AboutComponent),
+    title: 'About CCC Recipes',
+  },
   {
     path: 'recipes',
-    component: RecipeListComponent,
-    title: 'Recipes',
-  },
-  {
-    path: 'recipe-details',
-    component: RecipeDetailsComponent,
-  },
-  {
-    path: 'recipe-new',
-    component: RecipeNewComponent,
-  },
-  {
-    path: 'recipe-steps/:recipe-id',
-    component: RecipeStepsComponent,
+    children: [
+      {
+        // Recipe list. Adding a recipe and showing its details are dialogs
+        // opened from this page, so they need no routes of their own.
+        path: '',
+        loadComponent: () =>
+          import('./pages/recipes/recipes.component').then(
+            (m) => m.RecipesComponent,
+          ),
+        title: 'CCC Recipes',
+      },
+      {
+        path: ':recipeId/cooking',
+        pathMatch: 'full',
+        redirectTo: ':recipeId/cooking/0',
+      },
+      {
+        path: ':recipeId/cooking/:stepIndex',
+        loadComponent: () =>
+          import('./pages/recipes/ui/cooking/recipes-cooking.component').then(
+            (m) => m.RecipesCookingComponent,
+          ),
+        title: 'Cooking together :)',
+      },
+    ],
   },
   {
     path: 'supplies',
-    component: SuppliesComponent,
+    loadComponent: () =>
+      import('./pages/supplies/supplies.component').then(
+        (m) => m.SuppliesComponent,
+      ),
+    title: 'CCC Supplies',
   },
   {
     path: 'settings',
-    component: SettingsComponent,
+    loadComponent: () =>
+      import('./pages/settings/settings.component').then(
+        (m) => m.SettingsComponent,
+      ),
+    title: 'CCC Settings',
   },
+  { path: '**', redirectTo: 'recipes' },
 ];

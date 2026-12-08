@@ -1,18 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-
-interface Page {
-  readonly name: string;
-  readonly href: string;
-}
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Page } from './app.model';
 
 @Component({
-  imports: [RouterModule, MatFabButton, MatIcon, MatMiniFabButton],
+  imports: [MatIcon, RouterOutlet, RouterLink],
   selector: 'recipes-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'w-full h-full flex flex-col',
@@ -20,8 +14,8 @@ interface Page {
 })
 export class AppComponent {
   protected readonly pages: Page[] = [
-    { name: 'About', href: '/about' },
-    { name: 'Recipes', href: '/recipes' },
-    { name: 'Supplies', href: '/supplies' },
+    { name: 'About', href: 'about' },
+    { name: 'Recipes', href: 'recipes' },
+    { name: 'Supplies', href: 'supplies' },
   ];
 }

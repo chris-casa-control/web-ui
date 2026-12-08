@@ -53,4 +53,5 @@ Thumbs.db
 .nx/migrate-runs
 
 # Migration files
-/tools/ai-migrations/
+tools/ai-migrations/
+migrations.json

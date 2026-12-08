@@ -1,13 +1,15 @@
-<header class="w-full flex justify-between items-center p-4">
-  <nav class="w-full flex justify-between items-center bg-grad">
+<header class="w-full flex justify-center items-center py-4">
+  <nav
+    class="w-5/12 min-w-68 flex justify-between items-center px-4 py-2 rounded-2xl bg-red-500"
+  >
     <div class="flex gap-4 items-center">
       @for (page of pages; track page) {
-        <a [href]="page.href">{{ page.name }}</a>
+        <a [routerLink]="page.href">{{ page.name }}</a>
       }
     </div>
 
-    <a mat-mini-fab>
-      <mat-icon></mat-icon>
+    <a class="flex items-center" routerLink="settings">
+      <mat-icon>account_circle</mat-icon>
     </a>
   </nav>
 </header>
