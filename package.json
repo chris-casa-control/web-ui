@@ -7,6 +7,7 @@
     "serve:recipes:de": "npx nx run recipes-ui:serve:de",
     "serve:recipes:es": "npx nx run recipes-ui:serve:es",
     "i18n:recipes": "npx nx run recipes-ui:extract-i18n",
+    "i18n": "npx nx run-many extract-i18n",
     "test:unit": "npx nx run-many test",
     "test:e2e": "npx nx run-many e2e",
     "depcruise": "depcruise apps libs --config --output-type err",
