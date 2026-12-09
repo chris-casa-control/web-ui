@@ -10,17 +10,17 @@
       "subPath": "en"
     },
     "locales": {
-      "de": {
+      "de-DE": {
         "translation": "apps/recipes/src/locale/messages.de.xlf",
         "subPath": "de"
       },
-      "es": {
+      "es-VE": {
         "translation": "apps/recipes/src/locale/messages.es.xlf",
         "subPath": "es"
       }
     }
   },
-  "tags": [],
+  "tags": ["app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -68,11 +68,11 @@
           "baseHref": "/en/"
         },
         "serve-de": {
-          "localize": ["de"],
+          "localize": ["de-DE"],
           "baseHref": "/de/"
         },
         "serve-es": {
-          "localize": ["es"],
+          "localize": ["es-VE"],
           "baseHref": "/es/"
         }
       }

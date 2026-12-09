@@ -15,22 +15,23 @@ export default [
         {
           enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
+          // Every project needs one of these tags in its project.json,
+          // otherwise it may not import any library.
           depConstraints: [
             {
-              sourceTag: 'scope:shared',
-              onlyDependOnLibsWithTags: ['scope:shared'],
+              // Apps may use every library.
+              sourceTag: 'app',
+              onlyDependOnLibsWithTags: ['ui', 'util'],
             },
             {
-              sourceTag: 'scope:shop',
-              onlyDependOnLibsWithTags: ['scope:shop', 'scope:shared'],
+              // UI libraries (Angular components, pipes, ...).
+              sourceTag: 'ui',
+              onlyDependOnLibsWithTags: ['ui', 'util'],
             },
             {
-              sourceTag: 'scope:api',
-              onlyDependOnLibsWithTags: ['scope:api', 'scope:shared'],
-            },
-            {
-              sourceTag: 'type:data',
-              onlyDependOnLibsWithTags: ['type:data'],
+              // Framework-free types and functions, e.g. libs/base.
+              sourceTag: 'util',
+              onlyDependOnLibsWithTags: ['util'],
             },
           ],
         },

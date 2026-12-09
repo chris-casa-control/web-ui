@@ -24,6 +24,26 @@ export default [
           style: 'kebab-case',
         },
       ],
+      // Numbers and percentages are always German, whatever the language
+      // version; Angular's versions would follow the locale instead.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/common',
+              importNames: [
+                'DecimalPipe',
+                'PercentPipe',
+                'formatNumber',
+                'formatPercent',
+              ],
+              message:
+                'Use DecimalPipe, formatNumber, PercentPipe and formatPercent from @chriscasacontrol/angular-material-extension: numbers are always German ("1.234,5").',
+            },
+          ],
+        },
+      ],
     },
   },
   {

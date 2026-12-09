@@ -15,7 +15,8 @@ export default {
       },
     ],
   },
-  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  // lodash-es is ESM only, so it has to be transformed like .mjs files.
+  transformIgnorePatterns: ['node_modules/(?!(\\.pnpm/)?lodash-es|.*\\.mjs$)'],
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',
     'jest-preset-angular/build/serializers/ng-snapshot',

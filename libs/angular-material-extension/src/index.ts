@@ -1,1 +1,1 @@
-export * from './lib/placeholder';
+export * from './lib/pipes';

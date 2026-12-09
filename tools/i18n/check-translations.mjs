@@ -42,7 +42,17 @@ for (const app of readdirSync(appsDir)) {
         continue;
       }
       checkedFiles++;
-      for (const unit of findUntranslated(readFileSync(path, 'utf8'))) {
+      const xml = readFileSync(path, 'utf8');
+      // Guards against passing without checking anything: every unit in the
+      // file must have been understood by the parser below.
+      const unitCount = xml.match(/<(trans-unit|unit)\b/g)?.length ?? 0;
+      const { parsed, untranslated } = findUntranslated(xml);
+      if (parsed !== unitCount) {
+        problems.push(
+          `${project.name} [${locale}] ${file}: could only read ${parsed} of ${unitCount} unit(s)`,
+        );
+      }
+      for (const unit of untranslated) {
         problems.push(`${project.name} [${locale}] ${file}: ${unit}`);
       }
     }
@@ -50,7 +60,7 @@ for (const app of readdirSync(appsDir)) {
 }
 
 if (problems.length > 0) {
-  console.error(`✖ ${problems.length} untranslated unit(s):\n`);
+  console.error(`✖ ${problems.length} problem(s) with translations:\n`);
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
@@ -58,27 +68,30 @@ if (problems.length > 0) {
 console.log(`✔ All translations complete (${checkedFiles} file(s) checked).`);
 
 /**
- * Returns a description of every unit that is not translated yet.
- * Supports XLIFF 1.2 (<trans-unit>) and XLIFF 2.0 (<unit>/<segment>).
+ * Returns how many units were read and a description of every unit that is
+ * not translated yet. Supports XLIFF 1.2 (<trans-unit>) and XLIFF 2.0
+ * (<unit>/<segment>), with attributes in single or double quotes.
  */
 function findUntranslated(xml) {
-  const result = [];
+  const untranslated = [];
+  let parsed = 0;
   const unitPattern =
-    /<(trans-unit|unit)\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g;
+    /<(trans-unit|unit)\b[^>]*\bid=(["'])(.+?)\2[^>]*>([\s\S]*?)<\/\1>/g;
 
-  for (const [, , id, body] of xml.matchAll(unitPattern)) {
+  for (const [, , , id, body] of xml.matchAll(unitPattern)) {
+    parsed++;
     const target = /<target\b([^>]*?)(?:\/>|>([\s\S]*?)<\/target>)/.exec(body);
     // XLIFF 2.0 keeps the state on <segment>, XLIFF 1.2 on <target>.
     const stateSource = /<segment\b([^>]*)>/.exec(body)?.[1] ?? target?.[1];
-    const state = /\bstate="([^"]+)"/.exec(stateSource ?? '')?.[1];
+    const state = /\bstate=(["'])(.+?)\1/.exec(stateSource ?? '')?.[2];
 
     if (!target) {
-      result.push(`"${id}" has no target`);
+      untranslated.push(`"${id}" has no target`);
     } else if (!target[2]?.trim()) {
-      result.push(`"${id}" has an empty target`);
+      untranslated.push(`"${id}" has an empty target`);
     } else if (state && UNTRANSLATED_STATES.has(state)) {
-      result.push(`"${id}" is not translated yet (state="${state}")`);
+      untranslated.push(`"${id}" is not translated yet (state="${state}")`);
     }
   }
-  return result;
+  return { parsed, untranslated };
 }
