@@ -20,6 +20,13 @@ describe('formatNumber', () => {
     expect(formatNumber(1234.5678, 0)).toBe('1.235');
     expect(formatNumber(1234.5678, 3)).toBe('1.234,568');
   });
+
+  it('clamps invalid maximumFractionDigits instead of throwing', () => {
+    expect(formatNumber(1234.5678, -1)).toBe('1.235');
+    expect(formatNumber(1.5, 101)).toBe('1,5');
+    expect(formatNumber(1234.5678, 2.7)).toBe('1.234,57');
+    expect(formatNumber(1234.5678, Number.NaN)).toBe('1.234,57');
+  });
 });
 
 describe('DecimalPipe', () => {

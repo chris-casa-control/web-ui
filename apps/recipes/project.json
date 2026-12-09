@@ -77,6 +77,14 @@
         }
       }
     },
+    "build-site": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "cache": false,
+      "options": {
+        "command": "cp apps/recipes/src/root/index.html dist/apps/recipes/browser/index.html"
+      }
+    },
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
@@ -109,7 +117,7 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "recipes-ui:build",
+        "buildTarget": "recipes-ui:build-site",
         "port": 4210,
         "staticFilePath": "dist/apps/recipes/browser",
         "spa": true

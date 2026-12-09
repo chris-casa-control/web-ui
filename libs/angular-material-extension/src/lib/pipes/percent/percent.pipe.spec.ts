@@ -23,6 +23,13 @@ describe('formatPercent', () => {
     expect(formatPercent(0.125, 1)).toBe(`12,5${NBSP}%`);
     expect(formatPercent(0.12345, 2)).toBe(`12,35${NBSP}%`);
   });
+
+  it('clamps invalid maximumFractionDigits instead of throwing', () => {
+    expect(formatPercent(0.125, -1)).toBe(`13${NBSP}%`);
+    expect(formatPercent(0.125, 101)).toBe(`12,5${NBSP}%`);
+    expect(formatPercent(0.12345, 2.7)).toBe(`12,35${NBSP}%`);
+    expect(formatPercent(0.125, Number.NaN)).toBe(`13${NBSP}%`);
+  });
 });
 
 describe('PercentPipe', () => {

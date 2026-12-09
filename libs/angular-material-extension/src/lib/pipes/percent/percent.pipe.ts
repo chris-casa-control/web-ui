@@ -1,35 +1,37 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Nilable } from '@chriscasacontrol/base';
 import { isNil } from 'lodash-es';
+import { clampFractionDigits, LOCALE_ID } from '../../utils/number-format';
 
-const LOCALE_ID = 'de-DE';
+const DEFAULT_FRACTION_DIGITS = 0;
 
 /**
- * Formats a ratio as a percentage in German format, e.g. 0.125 → "12,5 %".
+ * Formats a ratio as a percentage in German format,
+ * e.g. 0.125 → "13 %", or 0.125 with 1 decimal → "12,5 %".
  * @param value
- * @param maximumFractionDigits shows at most x decimals (default: 0)
+ * @param maximumFractionDigits shows at most x decimals (default: 0, clamped to 0..100)
  */
 export function formatPercent(
   value: Nilable<number>,
-  maximumFractionDigits = 0,
+  maximumFractionDigits = DEFAULT_FRACTION_DIGITS,
 ): string | null {
   if (isNil(value) || Number.isNaN(value)) return null;
   return new Intl.NumberFormat(LOCALE_ID, {
     style: 'percent',
-    maximumFractionDigits,
+    maximumFractionDigits: clampFractionDigits(
+      maximumFractionDigits,
+      DEFAULT_FRACTION_DIGITS,
+    ),
   }).format(value);
 }
 
 /**
  * Formats a ratio as a percentage in German format.
- * `{{ 0.125 | percent }}` → "12,5 %".
+ * `{{ 0.125 | percent }}` → "13 %", `{{ 0.125 | percent:1 }}` → "12,5 %".
  */
 @Pipe({ name: 'percent' })
 export class PercentPipe implements PipeTransform {
-  transform(
-    value: Nilable<number>,
-    maximumFractionDigits?: number,
-  ): string | null {
+  transform(value: Nilable<number>, maximumFractionDigits?: number): unknown {
     return formatPercent(value, maximumFractionDigits);
   }
 }
