@@ -22,6 +22,14 @@
 
 <!-- nx configuration end-->
 
+<!-- general configuration start -->
+
+# General configuration
+
+- Review your plans at least once before suggesting me
+
+<!-- general configuration end -->
+
 <!-- project configuration start -->
 
 # Information about the project ccc web ui
