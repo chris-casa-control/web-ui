@@ -1,20 +1,26 @@
-<header class="w-full flex justify-center items-center py-4">
+<header
+  class="w-full flex justify-center items-center py-0 sm:py-4 bg-primary sm:bg-transparent"
+>
   <nav
-    class="min-w-68 md:min-w-5/12 flex justify-between items-center px-4 py-2 rounded-2xl bg-red-500"
+    class="flex justify-between sm:justify-center items-center gap-3 w-full sm:w-fit pr-1.5 sm:p-0"
   >
-    <div class="flex gap-4 items-center">
+    <div class="flex items-center p-1.5 rounded-xl bg-primary">
       @for (page of pages; track page) {
-        <a [routerLink]="page.href">{{ page.name }}</a>
+        <a
+          class="px-3 text-white hover:text-primary hover:bg-white rounded-lg text-center"
+          [routerLink]="page.href"
+          >{{ page.name }}</a
+        >
       }
     </div>
 
     <a
-      class="flex items-center"
+      class="flex justify-center items-center text-white hover:text-primary hover:bg-white sm:text-primary sm:hover:text-white sm:hover:bg-primary size-8 sm:size-9 rounded-full"
       routerLink="settings"
       aria-label="Settings"
       i18n-aria-label="@@nav.settings"
     >
-      <mat-icon>account_circle</mat-icon>
+      <mat-icon class="size-8! text-[32px]!">account_circle</mat-icon>
     </a>
   </nav>
 </header>
