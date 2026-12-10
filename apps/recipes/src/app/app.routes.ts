@@ -6,7 +6,7 @@ export const appRoutes: Route[] = [
     path: 'about',
     loadComponent: () =>
       import('./pages/about/about.component').then((m) => m.AboutComponent),
-    title: 'About CCC Recipes',
+    title: $localize`:@@title.about:About CCC Recipes`,
   },
   {
     path: 'recipes',
@@ -19,7 +19,7 @@ export const appRoutes: Route[] = [
           import('./pages/recipes/recipes.component').then(
             (m) => m.RecipesComponent,
           ),
-        title: 'CCC Recipes',
+        title: $localize`:@@title.recipes:CCC Recipes`,
       },
       {
         path: ':recipeId/cooking',
@@ -32,7 +32,7 @@ export const appRoutes: Route[] = [
           import('./pages/recipes/ui/cooking/recipes-cooking.component').then(
             (m) => m.RecipesCookingComponent,
           ),
-        title: 'Cooking together :)',
+        title: $localize`:@@title.cooking:Cooking together :)`,
       },
     ],
   },
@@ -42,7 +42,7 @@ export const appRoutes: Route[] = [
       import('./pages/supplies/supplies.component').then(
         (m) => m.SuppliesComponent,
       ),
-    title: 'CCC Supplies',
+    title: $localize`:@@title.supplies:CCC Supplies`,
   },
   {
     path: 'settings',
@@ -50,7 +50,7 @@ export const appRoutes: Route[] = [
       import('./pages/settings/settings.component').then(
         (m) => m.SettingsComponent,
       ),
-    title: 'CCC Settings',
+    title: $localize`:@@title.settings:CCC Settings`,
   },
   { path: '**', redirectTo: 'recipes' },
 ];

@@ -1,6 +1,6 @@
 <header class="w-full flex justify-center items-center py-4">
   <nav
-    class="w-5/12 min-w-68 flex justify-between items-center px-4 py-2 rounded-2xl bg-red-500"
+    class="min-w-68 md:min-w-5/12 flex justify-between items-center px-4 py-2 rounded-2xl bg-red-500"
   >
     <div class="flex gap-4 items-center">
       @for (page of pages; track page) {
@@ -8,7 +8,12 @@
       }
     </div>
 
-    <a class="flex items-center" routerLink="settings">
+    <a
+      class="flex items-center"
+      routerLink="settings"
+      aria-label="Settings"
+      i18n-aria-label="@@nav.settings"
+    >
       <mat-icon>account_circle</mat-icon>
     </a>
   </nav>

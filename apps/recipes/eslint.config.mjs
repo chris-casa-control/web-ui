@@ -24,6 +24,35 @@ export default [
           style: 'kebab-case',
         },
       ],
+      // Numbers and percentages are always German, whatever the language
+      // version; Angular's versions would follow the locale instead.
+      // CommonModule is blocked too: it brings Angular's `number` and
+      // `percent` pipes, which follow the locale and clash with ours of the
+      // same name.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/common',
+              importNames: [
+                'DecimalPipe',
+                'PercentPipe',
+                'formatNumber',
+                'formatPercent',
+              ],
+              message:
+                'Use DecimalPipe, formatNumber, PercentPipe and formatPercent from @chriscasacontrol/angular-material-extension: numbers are always German ("1.234,5").',
+            },
+            {
+              name: '@angular/common',
+              importNames: ['CommonModule'],
+              message:
+                "CommonModule brings Angular's `number` and `percent` pipes, which follow the locale and clash with those from @chriscasacontrol/angular-material-extension. Import the directives and pipes you need individually.",
+            },
+          ],
+        },
+      ],
     },
   },
   {

@@ -25,7 +25,7 @@ jobs:
     environment: ${{ inputs.app }}
     steps:
       # TODO: download the release asset and deploy it, e.g.
-      #   gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$APP-$VERSION.zip"
+      #   gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$APP-$VERSION.*"
       - name: Deploy (placeholder)
         env:
           APP: ${{ inputs.app }}

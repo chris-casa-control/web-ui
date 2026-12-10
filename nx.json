@@ -105,6 +105,9 @@
       "changeDetection": "OnPush",
       "type": "component"
     },
+    "@nx/angular:pipe": {
+      "typeSeparator": "."
+    },
     "@schematics/angular:resolver": {
       "typeSeparator": "."
     },

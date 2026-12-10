@@ -1,0 +1,50 @@
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" target-language="de-DE" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="nav.settings" datatype="html">
+        <source>Settings</source>
+        <target state="translated">Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="nav.about" datatype="html">
+        <source>About</source>
+        <target state="translated">Über</target>
+      </trans-unit>
+      <trans-unit id="nav.recipes" datatype="html">
+        <source>Recipes</source>
+        <target state="translated">Rezepte</target>
+      </trans-unit>
+      <trans-unit id="nav.supplies" datatype="html">
+        <source>Supplies</source>
+        <target state="translated">Vorräte</target>
+      </trans-unit>
+      <trans-unit id="title.about" datatype="html">
+        <source>About CCC Recipes</source>
+        <target state="translated">Über CCC Rezepte</target>
+      </trans-unit>
+      <trans-unit id="title.recipes" datatype="html">
+        <source>CCC Recipes</source>
+        <target state="translated">CCC Rezepte</target>
+      </trans-unit>
+      <trans-unit id="title.cooking" datatype="html">
+        <source>Cooking together :)</source>
+        <target state="translated">Gemeinsam kochen :)</target>
+      </trans-unit>
+      <trans-unit id="title.supplies" datatype="html">
+        <source>CCC Supplies</source>
+        <target state="translated">CCC Vorräte</target>
+      </trans-unit>
+      <trans-unit id="title.settings" datatype="html">
+        <source>CCC Settings</source>
+        <target state="translated">CCC Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="about.heading" datatype="html">
+        <source>About CCC Recipes</source>
+        <target state="translated">Über CCC Rezepte</target>
+      </trans-unit>
+      <trans-unit id="about.description" datatype="html">
+        <source> This is the Web UI for the ChrisCasaControl Recipes Server. It stores vegan recipes for myself, friends and family. Feel free to use any recipe, you find on here. </source>
+        <target state="translated"> Dies ist die Web-UI für den ChrisCasaControl-Rezepte-Server. Hier sind vegane Rezepte für mich, Freunde und Familie gespeichert. Nutze gerne jedes Rezept, das du hier findest. </target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

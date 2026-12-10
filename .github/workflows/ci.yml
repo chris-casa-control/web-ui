@@ -51,5 +51,11 @@ jobs:
       - name: Build
         run: pnpm nx run-many -t build
 
+      # Every text in the code must be in the committed translation files:
+      # extracting again must not change them. Whether they are translated
+      # is only checked before a release (publish.yml).
+      - name: Translation files up to date
+        run: tools/i18n/check-extracted.sh
+
       - name: Unit tests
         run: pnpm nx run-many -t test -c ci

@@ -5,17 +5,22 @@
   "prefix": "recipes",
   "sourceRoot": "apps/recipes/src",
   "i18n": {
-    "sourceLocale": "en-US",
+    "sourceLocale": {
+      "code": "en-US",
+      "subPath": "en"
+    },
     "locales": {
-      "de": {
-        "translation": "src/locale/messages.de.xlf"
+      "de-DE": {
+        "translation": "apps/recipes/src/locale/messages.de.xlf",
+        "subPath": "de"
       },
-      "es": {
-        "translation": "src/locale/messages.es.xlf"
+      "es-VE": {
+        "translation": "apps/recipes/src/locale/messages.es.xlf",
+        "subPath": "es"
       }
     }
   },
-  "tags": [],
+  "tags": ["app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -32,7 +37,10 @@
             "input": "apps/recipes/public"
           }
         ],
-        "styles": ["apps/recipes/src/styles.css"]
+        "styles": ["apps/recipes/src/styles.css"],
+        "localize": true,
+        "i18nMissingTranslation": "warning",
+        "polyfills": ["@angular/localize/init"]
       },
       "configurations": {
         "production": {
@@ -54,6 +62,18 @@
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "serve-en": {
+          "localize": ["en-US"],
+          "baseHref": "/en/"
+        },
+        "serve-de": {
+          "localize": ["de-DE"],
+          "baseHref": "/de/"
+        },
+        "serve-es": {
+          "localize": ["es-VE"],
+          "baseHref": "/es/"
         }
       }
     },
@@ -66,10 +86,19 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "recipes-ui:build:production"
+          "buildTarget": "recipes-ui:build:production,serve-en"
         },
         "development": {
-          "buildTarget": "recipes-ui:build:development"
+          "buildTarget": "recipes-ui:build:development,serve-en"
+        },
+        "en": {
+          "buildTarget": "recipes-ui:build:development,serve-en"
+        },
+        "de": {
+          "buildTarget": "recipes-ui:build:development,serve-de"
+        },
+        "es": {
+          "buildTarget": "recipes-ui:build:development,serve-es"
         }
       },
       "readyWhen": {
@@ -78,12 +107,13 @@
     },
     "serve-static": {
       "continuous": true,
-      "executor": "@nx/web:file-server",
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
       "options": {
-        "buildTarget": "recipes-ui:build",
-        "port": 4210,
-        "staticFilePath": "dist/apps/recipes/browser",
-        "spa": true
+        "command": "tools/nginx/serve-static.sh apps/recipes/nginx/nginx.conf dist/apps/recipes/browser 4210"
+      },
+      "readyWhen": {
+        "url": "http://localhost:4210/en/"
       }
     },
     "lint": {
@@ -100,8 +130,16 @@
       ]
     },
     "extract-i18n": {
-      "executor": "@angular/build:extract-i18n",
-      "buildTarget": "recipes-ui:build:production"
+      "executor": "ng-extract-i18n-merge:ng-extract-i18n-merge",
+      "options": {
+        "buildTarget": "recipes-ui:build",
+        "format": "xlf",
+        "outputPath": "apps/recipes/src/locale",
+        "sourceFile": "messages.xlf",
+        "targetFiles": ["messages.de.xlf", "messages.es.xlf"],
+        "sort": "stableAppendNew",
+        "newTranslationTargetsBlank": false
+      }
     }
   }
 }
