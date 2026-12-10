@@ -107,12 +107,13 @@
     },
     "serve-static": {
       "continuous": true,
-      "executor": "@nx/web:file-server",
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
       "options": {
-        "buildTarget": "recipes-ui:build",
-        "port": 4210,
-        "staticFilePath": "dist/apps/recipes/browser",
-        "spa": false
+        "command": "tools/nginx/serve-static.sh apps/recipes/nginx/nginx.conf dist/apps/recipes/browser 4210"
+      },
+      "readyWhen": {
+        "url": "http://localhost:4210/en/"
       }
     },
     "lint": {

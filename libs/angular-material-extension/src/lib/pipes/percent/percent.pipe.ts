@@ -18,6 +18,8 @@ export function formatPercent(
   if (isNil(value) || Number.isNaN(value)) return null;
   return new Intl.NumberFormat(LOCALE_ID, {
     style: 'percent',
+    // No minus on values that round to zero ("-0").
+    signDisplay: 'negative',
     maximumFractionDigits: clampFractionDigits(
       maximumFractionDigits,
       DEFAULT_FRACTION_DIGITS,
@@ -31,7 +33,10 @@ export function formatPercent(
  */
 @Pipe({ name: 'percent' })
 export class PercentPipe implements PipeTransform {
-  transform(value: Nilable<number>, maximumFractionDigits?: number): unknown {
+  transform(
+    value: Nilable<number>,
+    maximumFractionDigits?: number,
+  ): string | null {
     return formatPercent(value, maximumFractionDigits);
   }
 }

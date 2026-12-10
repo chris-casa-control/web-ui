@@ -16,6 +16,8 @@ export function formatNumber(
 ): string | null {
   if (isNil(value) || Number.isNaN(value)) return null;
   return new Intl.NumberFormat(LOCALE_ID, {
+    // No minus on values that round to zero ("-0").
+    signDisplay: 'negative',
     maximumFractionDigits: clampFractionDigits(
       maximumFractionDigits,
       DEFAULT_FRACTION_DIGITS,
@@ -25,9 +27,9 @@ export function formatNumber(
 
 /**
  * Formats a number "pretty".
- * `{{ 1234.5 | decimal }}` → "1.234,5".
+ * `{{ 1234.5 | number }}` → "1.234,5".
  */
-@Pipe({ name: 'decimal' })
+@Pipe({ name: 'number' })
 export class DecimalPipe implements PipeTransform {
   transform(
     value: Nilable<number>,

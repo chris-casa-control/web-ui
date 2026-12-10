@@ -26,8 +26,9 @@ export default [
       ],
       // Numbers and percentages are always German, whatever the language
       // version; Angular's versions would follow the locale instead.
-      // CommonModule is blocked too: it brings Angular's `decimal` and
-      // `percent` pipes, which clash with ours of the same name.
+      // CommonModule is blocked too: it brings Angular's `number` and
+      // `percent` pipes, which follow the locale and clash with ours of the
+      // same name.
       'no-restricted-imports': [
         'error',
         {
@@ -47,7 +48,7 @@ export default [
               name: '@angular/common',
               importNames: ['CommonModule'],
               message:
-                "CommonModule brings Angular's `decimal` and `percent` pipes, which clash with those from @chriscasacontrol/angular-material-extension. Import the directives and pipes you need individually.",
+                "CommonModule brings Angular's `number` and `percent` pipes, which follow the locale and clash with those from @chriscasacontrol/angular-material-extension. Import the directives and pipes you need individually.",
             },
           ],
         },

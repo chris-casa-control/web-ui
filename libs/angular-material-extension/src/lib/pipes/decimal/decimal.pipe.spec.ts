@@ -16,6 +16,13 @@ describe('formatNumber', () => {
     expect(formatNumber(-1234.5)).toBe('-1.234,5');
   });
 
+  it('shows no minus on values that round to zero', () => {
+    expect(formatNumber(-0)).toBe('0');
+    expect(formatNumber(-0.001)).toBe('0');
+    expect(formatNumber(-0.004, 2)).toBe('0');
+    expect(formatNumber(-0.005, 2)).toBe('-0,01');
+  });
+
   it('respects the given maximumFractionDigits', () => {
     expect(formatNumber(1234.5678, 0)).toBe('1.235');
     expect(formatNumber(1234.5678, 3)).toBe('1.234,568');

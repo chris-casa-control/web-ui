@@ -19,6 +19,12 @@ describe('formatPercent', () => {
     expect(formatPercent(12.345)).toBe(`1.235${NBSP}%`);
   });
 
+  it('shows no minus on values that round to zero', () => {
+    expect(formatPercent(-0)).toBe(`0${NBSP}%`);
+    expect(formatPercent(-0.001)).toBe(`0${NBSP}%`);
+    expect(formatPercent(-0.001, 1)).toBe(`-0,1${NBSP}%`);
+  });
+
   it('respects the given maximumFractionDigits', () => {
     expect(formatPercent(0.125, 1)).toBe(`12,5${NBSP}%`);
     expect(formatPercent(0.12345, 2)).toBe(`12,35${NBSP}%`);
