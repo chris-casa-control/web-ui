@@ -95,41 +95,40 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      # Apps with a build-site target (e.g. localized apps, which add a root
-      # page redirecting to a locale) are built through it; others use build.
       - name: Build
         env:
           APP: ${{ matrix.app }}
-        run: |
-          if pnpm --silent nx show project "$APP" --json | jq -e '.targets["build-site"]' > /dev/null; then
-            pnpm nx run "$APP:build-site"
-          else
-            pnpm nx run "$APP:build"
-          fi
+        run: pnpm nx run "$APP:build"
 
       # @angular/build:application writes the site to <outputPath>/browser.
       # A localized app has one folder per locale there (e.g. en/, de/, es/),
-      # each with its own index.html, plus the root redirect from build-site.
-      # The host needs a fallback per locale for deep links, e.g.
-      # /de/recipes → /de/index.html.
+      # each with its own index.html, and none at the root. The redirect from /
+      # to a locale and the fallback per locale for deep links
+      # (/de/recipes → /de/index.html) come from the app's nginx configuration
+      # (<projectRoot>/nginx/nginx.conf), which is released next to the zip.
       - name: Package
         env:
           APP: ${{ matrix.app }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
-          out=$(pnpm --silent nx show project "$APP" --json | jq -r '.targets.build.options.outputPath')
+          project=$(pnpm --silent nx show project "$APP" --json)
+          out=$(echo "$project" | jq -r '.targets.build.options.outputPath')
+          root=$(echo "$project" | jq -r '.root')
           site="$out/browser"
-          if [ ! -f "$site/index.html" ]; then
-            echo "::error::No index.html in $site"
+          if ! compgen -G "$site/index.html" > /dev/null && ! compgen -G "$site/*/index.html" > /dev/null; then
+            echo "::error::No index.html in $site or its locale folders"
             exit 1
           fi
           mkdir -p release
           (cd "$site" && zip -r "$GITHUB_WORKSPACE/release/$APP-$TAG.zip" .)
+          if [ -f "$root/nginx/nginx.conf" ]; then
+            cp "$root/nginx/nginx.conf" "release/$APP-$TAG.nginx.conf"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.app }}
-          path: release/*.zip
+          path: release/*
           if-no-files-found: error
 
   # Runs only after lint, tests and all builds passed.
@@ -164,7 +163,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
-          gh release create "$TAG" release/*.zip \
+          gh release create "$TAG" release/* \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --title "$TAG" \
