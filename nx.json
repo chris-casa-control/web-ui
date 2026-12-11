@@ -105,6 +105,15 @@
       "changeDetection": "OnPush",
       "type": "component"
     },
+    "@nx/angular:directive": {
+      "type": "directive"
+    },
+    "@nx/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
     "@nx/angular:pipe": {
       "typeSeparator": "."
     },
