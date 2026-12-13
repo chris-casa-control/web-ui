@@ -15,7 +15,7 @@
  * Option `tailwindStylesheet`: path to the Tailwind v4 stylesheet, relative
  * to the Prettier config file.
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
@@ -25,7 +25,12 @@ import { __unstable__loadDesignSystem } from 'tailwindcss';
 
 const require = createRequire(import.meta.url);
 
-/** Design systems by stylesheet path; loading one takes a while. */
+/**
+ * Design systems by stylesheet path, with the stylesheet's modification time
+ * they were loaded from; loading one takes a while. An IDE keeps Prettier
+ * running, so a changed stylesheet is loaded again and a failed load is not
+ * kept.
+ */
 const designSystems = new Map();
 
 export const options = {
@@ -64,10 +69,20 @@ async function getDesignSystem(parserOptions) {
     ? stylesheet
     : path.resolve(await getConfigDir(parserOptions.filepath), stylesheet);
 
-  if (!designSystems.has(stylesheetPath)) {
-    designSystems.set(stylesheetPath, loadDesignSystem(stylesheetPath));
+  const { mtimeMs } = await stat(stylesheetPath);
+  const cached = designSystems.get(stylesheetPath);
+  if (cached?.mtimeMs === mtimeMs) {
+    return cached.designSystem;
   }
-  return designSystems.get(stylesheetPath);
+
+  const entry = { mtimeMs, designSystem: loadDesignSystem(stylesheetPath) };
+  designSystems.set(stylesheetPath, entry);
+  entry.designSystem.catch(() => {
+    if (designSystems.get(stylesheetPath) === entry) {
+      designSystems.delete(stylesheetPath);
+    }
+  });
+  return entry.designSystem;
 }
 
 async function getConfigDir(filepath) {
@@ -100,7 +115,7 @@ async function loadImportedStylesheet(id, base) {
     file = require.resolve(
       id === 'tailwindcss' ? 'tailwindcss/index.css' : id,
       {
-        paths: [base],
+        paths: [base, import.meta.dirname],
       },
     );
   } else if (id.startsWith('.')) {
