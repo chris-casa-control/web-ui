@@ -2,12 +2,12 @@
   class="flex w-full items-center justify-center bg-primary sm:bg-transparent sm:py-4"
 >
   <nav
-    class="flex w-full items-center justify-between gap-3 pr-1.5 sm:w-fit sm:justify-center sm:pr-0"
+    class="flex w-full sm:w-fit items-center justify-between sm:justify-center gap-3 pr-1.5 sm:pr-0"
   >
     <div class="flex items-center rounded-xl bg-primary p-1.5">
       @for (page of pages; track page) {
         <a
-          class="rounded-lg px-3 text-center text-white hover:bg-white hover:text-primary"
+          class="rounded-lg hover:bg-white px-3 text-center text-white hover:text-primary"
           [routerLink]="page.href"
           >{{ page.name }}</a
         >
@@ -15,7 +15,7 @@
     </div>
 
     <a
-      class="flex size-8 items-center justify-center rounded-full text-white hover:bg-white hover:text-primary sm:size-9 sm:text-primary sm:hover:bg-primary sm:hover:text-white"
+      class="flex size-8 sm:size-9 items-center justify-center rounded-full hover:bg-white sm:hover:bg-primary text-white hover:text-primary sm:text-primary sm:hover:text-white"
       routerLink="settings"
       aria-label="Settings"
       i18n-aria-label="@@nav.settings"
@@ -25,9 +25,9 @@
   </nav>
 </header>
 
-<main class="size-full px-2 pb-2 sm:px-9 sm:pb-6">
+<main class="size-full px-2 sm:px-9 pb-2 sm:pb-6">
   <div
-    class="size-full rounded-b-2xl border-x-2 border-b-2 border-primary p-2.5 shadow-2xl sm:rounded-t-2xl sm:border-t-2 sm:px-5"
+    class="size-full sm:rounded-t-2xl rounded-b-2xl border-x-2 sm:border-t-2 border-b-2 border-primary p-2.5 sm:px-5 shadow-2xl"
   >
     <router-outlet />
   </div>

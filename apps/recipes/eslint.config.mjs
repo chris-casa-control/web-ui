@@ -64,7 +64,7 @@ export default [
         entryPoint: `${import.meta.dirname}/src/styles.css`,
       },
     },
-    // Class order is handled by prettier-plugin-tailwindcss.
+    // Class order is handled by the Prettier plugin tools/prettier/tailwind-class-order.mjs.
     rules: {
       'better-tailwindcss/enforce-shorthand-classes': 'error',
       'better-tailwindcss/no-conflicting-classes': 'error',
