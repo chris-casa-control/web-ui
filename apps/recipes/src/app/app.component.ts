@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { MatCard, MatCardContent } from '@angular/material/card';
 
 interface Page {
   readonly name: string;
@@ -8,11 +9,11 @@ interface Page {
 }
 
 @Component({
-  imports: [MatIcon, RouterOutlet, RouterLink],
+  imports: [MatIcon, RouterOutlet, RouterLink, MatCard, MatCardContent],
   selector: 'recipes-root',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'w-full h-full flex flex-col' },
+  host: { class: 'flex flex-col size-full' },
 })
 export class AppComponent {
   protected readonly pages: Page[] = [

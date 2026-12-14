@@ -1,4 +1,13 @@
 {
   "singleQuote": true,
-  "importOrderSeparation": true
+  "importOrderSeparation": true,
+  "plugins": ["./tools/prettier/tailwind-class-order.mjs"],
+  "overrides": [
+    {
+      "files": "apps/recipes/**",
+      "options": {
+        "tailwindStylesheet": "./apps/recipes/src/styles.css"
+      }
+    }
+  ]
 }

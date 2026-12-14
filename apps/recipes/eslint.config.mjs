@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
 import baseConfig from '../../eslint.config.mjs';
 
 export default [
@@ -57,7 +58,18 @@ export default [
   },
   {
     files: ['**/*.html'],
-    // Override or add rules here
-    rules: {},
+    plugins: { 'better-tailwindcss': betterTailwindcss },
+    settings: {
+      'better-tailwindcss': {
+        entryPoint: `${import.meta.dirname}/src/styles.css`,
+      },
+    },
+    // Class order is handled by the Prettier plugin tools/prettier/tailwind-class-order.mjs.
+    rules: {
+      'better-tailwindcss/enforce-shorthand-classes': 'error',
+      'better-tailwindcss/no-conflicting-classes': 'error',
+      'better-tailwindcss/no-duplicate-classes': 'error',
+      'better-tailwindcss/no-unknown-classes': 'warn',
+    },
   },
 ];
