@@ -51,13 +51,33 @@ function withSortedClasses(parser) {
     ...parser,
     async parse(text, parserOptions) {
       const ast = await parser.parse(text, parserOptions);
-      const design = await getDesignSystem(parserOptions);
+      const design = await getDesignSystemOrWarn(parserOptions);
       if (design) {
         sortClassAttributes(ast, design);
       }
       return ast;
     },
   };
+}
+
+/** Warnings already shown, so a broken stylesheet is reported only once. */
+const shownWarnings = new Set();
+
+/**
+ * A stylesheet that cannot be loaded must not stop Prettier: the file is
+ * still formatted, only its classes stay unsorted.
+ */
+async function getDesignSystemOrWarn(parserOptions) {
+  try {
+    return await getDesignSystem(parserOptions);
+  } catch (error) {
+    const message = `[tailwind-class-order] Classes are not sorted: ${error.message}`;
+    if (!shownWarnings.has(message)) {
+      shownWarnings.add(message);
+      console.warn(message);
+    }
+    return undefined;
+  }
 }
 
 async function getDesignSystem(parserOptions) {
@@ -98,9 +118,7 @@ async function loadDesignSystem(stylesheetPath) {
     base: path.dirname(stylesheetPath),
     loadStylesheet: loadImportedStylesheet,
     loadModule: async (id) => {
-      throw new Error(
-        `tailwind-class-order: @plugin and @config are not supported ("${id}").`,
-      );
+      throw new Error(`@plugin and @config are not supported ("${id}").`);
     },
   });
 }
@@ -232,8 +250,10 @@ function getBase(name) {
 }
 
 /**
- * The CSS properties a class sets, as a comparable key; Tailwind's internal
- * `--tw-*` variables and `@property` rules are left out.
+ * The CSS properties a class sets, as a comparable key. Tailwind's `--tw-*`
+ * variables count too: they tell apart utilities that share a property,
+ * e.g. `translate-x-*`/`translate-y-*` (`translate`) or `shadow-*`/`ring-*`
+ * (`box-shadow`). `@property` rules are left out.
  */
 function getProperties(name, design) {
   const [css] = design.candidatesToCss([name]);
@@ -245,9 +265,7 @@ function getProperties(name, design) {
   for (const [, property] of declarations.matchAll(
     /(?:^|[{;\s])(-?-?[a-zA-Z][\w-]*)\s*:(?!:)[^;{}]*;/g,
   )) {
-    if (!property.startsWith('--tw-')) {
-      properties.add(property);
-    }
+    properties.add(property);
   }
   return properties.size ? [...properties].sort().join(',') : undefined;
 }
